@@ -1,3 +1,4 @@
+import { expect } from 'chai';
 import { Single } from '../../../../src/_provider/MangaBaka/single';
 import { generalSingleTests } from '../generalSingleTests.exclude';
 import { setConAndUtils, createProviderApi, createFixtureXhr } from '../../utils/singleNetworkStub';
@@ -25,7 +26,12 @@ const fixtures = [
         canonical_url: 'https://mangabaka.org/manga/21/Berserk',
         title: 'Berserk',
         source: { my_anime_list: { id: 2 }, anilist: { id: null }, kitsu: { id: null } },
-        cover: { x350: { x2: 'https://mangabaka.org/img/21.jpg' } },
+        cover: {
+          raw: { url: 'https://mangabaka.org/img/21.jpg' },
+          url_template:
+            'https://cdn.mangabaka.org/plain/w{width}/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi90ZXN0LzIx.{format}',
+          x350: { x2: 'https://mangabaka.org/img/21.jpg' },
+        },
         rating: 9.47,
         status: 'releasing',
         total_chapters: '0',
@@ -114,7 +120,8 @@ function setGlobals() {
         title: 'Berserk',
         eps: 0,
         vol: 0,
-        image: 'https://mangabaka.org/img/21.jpg.avif',
+        image:
+          'https://cdn.mangabaka.org/plain/w720/aHR0cHM6Ly9pbWFnZXMubWFuZ2FiYWthLmRldi90ZXN0LzIx.avif',
         rating: '9',
         cacheKey: 2,
       },
@@ -142,4 +149,15 @@ describe('MangaBaka Single', function() {
   });
 
   generalSingleTests(Single, setGlobals);
+
+  describe('Cover image', function() {
+    it('Falls back to deprecated x fields without url_template', async function() {
+      this.timeout(50000);
+      const singleEntry = new Single('https://mangabaka.org/manga/22');
+      await singleEntry.update();
+      expect(await singleEntry.getImage()).equal(
+        'https://mangabaka.org/img/22.jpg.avif',
+      );
+    });
+  });
 });

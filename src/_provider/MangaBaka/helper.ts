@@ -219,6 +219,15 @@ export function getAlternativeTitles(series: BakaSeries): string[] {
 }
 
 export function getImageUrl(series: BakaSeries, size: 'small' | 'large'): string {
+  const template = series.cover?.url_template;
+  if (template) {
+    // The cdn only serves a fixed width ladder; 280/720 are the closest
+    // rungs to the former x150@2 (300px) and x350@2 (700px) sizes.
+    const width = size === 'small' ? 280 : 720;
+    return template.replace('{width}', `${width}`).replace('{format}', 'avif');
+  }
+
+  // Deprecated fallback for series cached before url_template was added.
   let url;
   if (size === 'small') {
     url = series.cover?.x150?.x2;

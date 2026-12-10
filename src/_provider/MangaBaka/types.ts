@@ -91,6 +91,8 @@ export interface BakaSeries {
       format?: string | null;
       [k: string]: unknown;
     };
+    /** CDN url template with {width} and {format} placeholders (replaces the deprecated x fields, 2026-12-06). */
+    url_template?: string | null;
     x150: BakaImageSize;
     x250: BakaImageSize;
     x350: BakaImageSize;
