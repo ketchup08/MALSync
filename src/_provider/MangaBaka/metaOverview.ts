@@ -4,7 +4,7 @@ import { UrlNotSupportedError } from '../Errors';
 import { buildProviderUrl, urlToSlug } from '../../utils/slugs';
 import { IntlDateTime, IntlDuration } from '../../utils/IntlWrapper';
 import { BakaSeries, RelatedSeries } from './types';
-import { call, getAlternativeTitles, getImageUrl, urls } from './helper';
+import { getAlternativeTitles, getRelatedSeries, getImageUrl } from './helper';
 import { cacheSeriesList, getSeries } from './seriesService';
 
 export class MetaOverview extends MetaOverviewAbstract {
@@ -63,7 +63,7 @@ export class MetaOverview extends MetaOverviewAbstract {
   }
 
   private async relatedData(bakaId: number) {
-    const relatedSeries = (await call(urls.seriesRelated(bakaId))).data as RelatedSeries;
+    const relatedSeries = await getRelatedSeries(bakaId);
 
     await cacheSeriesList(Object.values(relatedSeries).reduce((acc, val) => acc.concat(val), []));
 

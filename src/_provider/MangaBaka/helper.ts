@@ -5,7 +5,13 @@ import {
   ServerOfflineError,
   TokenExpiredError,
 } from '../Errors';
-import type { BakaSeries, BakaSorting, BakaState } from './types';
+import type {
+  BakaSeries,
+  BakaSorting,
+  BakaState,
+  RelationshipsResponse,
+  RelatedSeries,
+} from './types';
 import { startFinishDate, status } from '../definitions';
 
 export const apiDomain = 'https://api.mangabaka.org';
@@ -31,8 +37,9 @@ export const urls = {
   seriesByMalId(id: number | string) {
     return `${apiDomain}/v1/source/my-anime-list/${id}`;
   },
-  seriesRelated(id: number | string) {
-    return `${apiDomain}/v1/series/${id}/related`;
+  seriesRelationships(id: number | string, page = 1, limit = 50) {
+    const data: any = { page, limit, not_type: 'parody' };
+    return `${apiDomain}/v1/series/${id}/relationships?${new URLSearchParams(Object.entries(data))}`;
   },
   library(state: BakaState | null = null, sortBy: BakaSorting = 'default', page = 1, limit = 100) {
     const data: any = { sort_by: sortBy, page, limit };
@@ -91,6 +98,23 @@ export async function call(
       }
       throw err;
     });
+}
+
+export async function getRelatedSeries(id: number | string): Promise<RelatedSeries> {
+  const related: RelatedSeries = {};
+  let url: string | null = urls.seriesRelationships(id);
+  while (url) {
+    const res = (await call(url)) as RelationshipsResponse;
+    res.data.forEach(edge => {
+      if (!edge.series) return;
+      if (typeof related[edge.relation_type] === 'undefined') {
+        related[edge.relation_type] = [];
+      }
+      related[edge.relation_type].push(edge.series);
+    });
+    url = res.pagination?.next ?? null;
+  }
+  return related;
 }
 
 async function refreshToken() {
