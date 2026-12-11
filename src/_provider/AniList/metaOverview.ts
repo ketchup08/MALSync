@@ -158,7 +158,7 @@ export class MetaOverview extends MetaOverviewAbstract {
                 rating
                 createdAt
                 score
-                body(asHtml: true)
+                body(asHtml: true, htmlVersion: 2)
                 user {
                     name
                     siteUrl
