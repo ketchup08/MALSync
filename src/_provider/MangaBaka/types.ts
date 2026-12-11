@@ -209,6 +209,21 @@ export interface BakaSeries {
   };
 }
 
+export interface BakaRelationshipEdge {
+  id: string;
+  relation_type: string;
+  is_manual: boolean;
+  note: string | null;
+  series: BakaSeries;
+}
+
+export interface RelationshipsResponse {
+  status: number;
+  pagination: BakaPagination;
+  counts: { [relationType: string]: number };
+  data: BakaRelationshipEdge[];
+}
+
 export interface RelatedSeries {
   [key: string]: BakaSeries[];
 }
