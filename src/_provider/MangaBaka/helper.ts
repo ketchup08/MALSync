@@ -204,17 +204,41 @@ export function stateToBakaState(input: status): BakaState | null {
   }
 }
 
+export function getSeriesTitle(series: BakaSeries): string {
+  const { titles } = series;
+  if (titles && titles.length) {
+    // Prefer the primary English title, then any other primary title,
+    // then the first entry as a last resort.
+    const primary =
+      titles.find(t => t.is_primary && t.language === 'en') ||
+      titles.find(t => t.is_primary && t.language.startsWith('en')) ||
+      titles.find(t => t.is_primary);
+    if (primary) return primary.title;
+    return titles[0].title;
+  }
+
+  // Deprecated fallback for series cached before the titles array was added.
+  return series.title || '';
+}
+
 export function getAlternativeTitles(series: BakaSeries): string[] {
   const titles: string[] = [];
-  if (series.title) {
-    titles.push(series.title);
+  const push = (title: string | null | undefined) => {
+    if (title && !titles.includes(title)) {
+      titles.push(title);
+    }
+  };
+
+  push(getSeriesTitle(series));
+
+  if (series.titles && series.titles.length) {
+    series.titles.forEach(t => push(t.title));
+  } else {
+    // Deprecated fallback for series cached before the titles array was added.
+    push(series.romanized_title);
+    push(series.native_title);
   }
-  if (series.romanized_title) {
-    titles.push(series.romanized_title);
-  }
-  if (series.native_title) {
-    titles.push(series.native_title);
-  }
+
   return titles;
 }
 

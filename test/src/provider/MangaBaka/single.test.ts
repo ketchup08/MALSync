@@ -1,4 +1,6 @@
+import { expect } from 'chai';
 import { Single } from '../../../../src/_provider/MangaBaka/single';
+import { getAlternativeTitles, getSeriesTitle } from '../../../../src/_provider/MangaBaka/helper';
 import { generalSingleTests } from '../generalSingleTests.exclude';
 import { setConAndUtils, createProviderApi, createFixtureXhr } from '../../utils/singleNetworkStub';
 
@@ -23,7 +25,36 @@ const fixtures = [
       data: {
         id: 21,
         canonical_url: 'https://mangabaka.org/manga/21/Berserk',
-        title: 'Berserk',
+        titles: [
+          {
+            language: 'en',
+            traits: ['official'],
+            title: 'Berserk',
+            note: null,
+            is_primary: true,
+          },
+          {
+            language: 'ja',
+            traits: ['native'],
+            title: 'ベルセルク',
+            note: null,
+            is_primary: true,
+          },
+          {
+            language: 'ja-Latn',
+            traits: ['native'],
+            title: 'Beruseruku',
+            note: null,
+            is_primary: true,
+          },
+          {
+            language: 'en',
+            traits: [],
+            title: 'Berserk (Prototype)',
+            note: null,
+            is_primary: false,
+          },
+        ],
         source: { my_anime_list: { id: 2 }, anilist: { id: null }, kitsu: { id: null } },
         cover: { x350: { x2: 'https://mangabaka.org/img/21.jpg' } },
         rating: 9.47,
@@ -142,4 +173,70 @@ describe('MangaBaka Single', function() {
   });
 
   generalSingleTests(Single, setGlobals);
+
+  describe('Titles v2', function() {
+    it('Uses the primary English title from the titles array', function() {
+      const series = {
+        id: 21,
+        titles: [
+          { language: 'ja', traits: ['native'], title: 'ベルセルク', note: null, is_primary: true },
+          { language: 'en', traits: ['official'], title: 'Berserk', note: null, is_primary: true },
+        ],
+      } as any;
+      expect(getSeriesTitle(series)).equal('Berserk');
+    });
+
+    it('Falls back to the first primary title without an English one', function() {
+      const series = {
+        id: 24,
+        titles: [
+          { language: 'ms', traits: [], title: 'Budak Getah', note: null, is_primary: false },
+          { language: 'ko', traits: ['native'], title: '원피스', note: null, is_primary: true },
+        ],
+      } as any;
+      expect(getSeriesTitle(series)).equal('원피스');
+    });
+
+    it('Collects all titles as alternatives, deduplicated, main title first', function() {
+      const series = {
+        id: 21,
+        titles: [
+          { language: 'en', traits: ['official'], title: 'Berserk', note: null, is_primary: true },
+          { language: 'ja', traits: ['native'], title: 'ベルセルク', note: null, is_primary: true },
+          {
+            language: 'ja-Latn',
+            traits: ['native'],
+            title: 'Beruseruku',
+            note: null,
+            is_primary: true,
+          },
+          { language: 'en', traits: [], title: 'Berserk', note: null, is_primary: false },
+          {
+            language: 'en',
+            traits: [],
+            title: 'Berserk (Prototype)',
+            note: null,
+            is_primary: false,
+          },
+        ],
+      } as any;
+      expect(getAlternativeTitles(series)).deep.equal([
+        'Berserk',
+        'ベルセルク',
+        'Beruseruku',
+        'Berserk (Prototype)',
+      ]);
+    });
+
+    it('Falls back to deprecated v1 title fields without a titles array', function() {
+      const series = {
+        id: 22,
+        title: 'Naruto',
+        romanized_title: 'Naruto',
+        native_title: 'NARUTO—ナルト—',
+      } as any;
+      expect(getSeriesTitle(series)).equal('Naruto');
+      expect(getAlternativeTitles(series)).deep.equal(['Naruto', 'NARUTO—ナルト—']);
+    });
+  });
 });

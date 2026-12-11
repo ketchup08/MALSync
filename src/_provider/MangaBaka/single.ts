@@ -8,6 +8,7 @@ import {
   call,
   dateToTimestamp,
   getImageUrl,
+  getSeriesTitle,
   logger,
   stateToBakaState,
   timestampToDate,
@@ -177,7 +178,7 @@ export class Single extends SingleAbstract {
   }
 
   _getTitle() {
-    return this.libraryEntry.Series.title;
+    return getSeriesTitle(this.libraryEntry.Series);
   }
 
   _getTotalEpisodes() {
