@@ -1,6 +1,6 @@
 import { searchInterface } from '../definitions';
 import { buildProviderUrl } from '../../utils/slugs';
-import { call, getAlternativeTitles, getImageUrl, urls } from './helper';
+import { call, getAlternativeTitles, getImageUrl, getSeriesTitle, urls } from './helper';
 import type { SearchResponse } from './types';
 
 export const search: searchInterface = async function (
@@ -14,7 +14,7 @@ export const search: searchInterface = async function (
   return json.data.map(item => {
     return {
       id: item.id,
-      name: item.title,
+      name: getSeriesTitle(item),
       altNames: getAlternativeTitles(item),
       url: item.canonical_url || buildProviderUrl('MANGABAKA', 'manga', item.id),
       malUrl: () => {

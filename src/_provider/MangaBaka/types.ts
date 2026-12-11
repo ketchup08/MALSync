@@ -63,14 +63,26 @@ export interface BakaImageSize {
   x3: string | null;
 }
 
+export interface BakaTitle {
+  language: string;
+  traits: string[];
+  title: string;
+  note?: string | null;
+  is_primary: boolean;
+}
+
 export interface BakaSeries {
   id: number;
   state: 'active' | 'merged' | 'deleted';
   merged_with: number | null;
   canonical_url?: string | null;
+  /** @deprecated v1 field, frozen by the Titles v2 migration, removed 2027-05-01. Use the `titles` array. */
   title: string;
+  /** @deprecated v1 field, frozen by the Titles v2 migration, removed 2027-05-01. Use the `titles` array. */
   native_title: string | null;
+  /** @deprecated v1 field, frozen by the Titles v2 migration, removed 2027-05-01. Use the `titles` array. */
   romanized_title: string | null;
+  /** @deprecated v1 field, frozen by the Titles v2 migration, removed 2027-05-01. Use the `titles` array. */
   secondary_titles: {
     [k: string]:
       | {
@@ -80,6 +92,8 @@ export interface BakaSeries {
         }[]
       | null;
   };
+  /** Titles v2 array (replaces the deprecated title fields above, removed 2027-05-01). */
+  titles?: BakaTitle[] | null;
   cover: {
     raw: {
       url: string | null;

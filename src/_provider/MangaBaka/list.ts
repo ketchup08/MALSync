@@ -8,6 +8,7 @@ import {
   urls,
   authenticationUrl,
   getImageUrl,
+  getSeriesTitle,
   timestampToDate,
 } from './helper';
 import type { BakaLibraryEntry, BakaSorting, LibraryResponse } from './types';
@@ -139,7 +140,7 @@ export class UserList extends ListAbstract {
           `mangabaka:${el.series_id}`,
         cacheKey: el.Series.source.my_anime_list.id || `mangabaka:${el.series_id}`,
         type: this.listType,
-        title: el.Series.title,
+        title: getSeriesTitle(el.Series),
         url: el.Series.canonical_url || buildProviderUrl('MANGABAKA', 'manga', el.series_id),
         score: el.rating ? Math.round(el.rating / 10) : 0,
         watchedEp: el.progress_chapter || 0,

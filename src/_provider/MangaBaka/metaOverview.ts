@@ -4,7 +4,7 @@ import { UrlNotSupportedError } from '../Errors';
 import { buildProviderUrl, urlToSlug } from '../../utils/slugs';
 import { IntlDateTime, IntlDuration } from '../../utils/IntlWrapper';
 import { BakaSeries, RelatedSeries } from './types';
-import { call, getAlternativeTitles, getImageUrl, urls } from './helper';
+import { call, getAlternativeTitles, getImageUrl, getSeriesTitle, urls } from './helper';
 import { cacheSeriesList, getSeries } from './seriesService';
 
 export class MetaOverview extends MetaOverviewAbstract {
@@ -71,7 +71,8 @@ export class MetaOverview extends MetaOverviewAbstract {
   }
 
   private title(data: BakaSeries) {
-    if (data.title) this.meta.title = data.title;
+    const title = getSeriesTitle(data);
+    if (title) this.meta.title = title;
   }
 
   private description(data: BakaSeries) {
@@ -342,7 +343,7 @@ export class MetaOverview extends MetaOverviewAbstract {
           }
 
           related.forEach(series => {
-            let { title } = series;
+            let title = getSeriesTitle(series);
             if (['novel', 'other', 'oel'].includes(series.type)) {
               const type = series.type.charAt(0).toUpperCase() + series.type.slice(1);
               title += ` (${type})`;

@@ -3,7 +3,7 @@ import type {
   BakaLibraryEntry,
   BakaSeries,
 } from '../_provider/MangaBaka/types';
-import { getAlternativeTitles } from '../_provider/MangaBaka/helper';
+import { getAlternativeTitles, getSeriesTitle } from '../_provider/MangaBaka/helper';
 import { createApp } from '../utils/Vue';
 import quickLinksUi from './quickLinksUi.vue';
 import { Single } from '../_provider/MangaBaka/single';
@@ -53,7 +53,7 @@ export class MangaBakaClass {
   }
 
   getTitle() {
-    return this.series?.title || '';
+    return this.series ? getSeriesTitle(this.series) : '';
   }
 
   elementEvent(event: BakaDocumentEvents) {
@@ -67,7 +67,7 @@ export class MangaBakaClass {
         this.series = event.detail.series;
         this.injectQuickLinks(
           j.$(`#${event.detail.element_id}`),
-          event.detail.series.title,
+          getSeriesTitle(event.detail.series),
           getAlternativeTitles(event.detail.series) || [],
           cacheKey,
         );
