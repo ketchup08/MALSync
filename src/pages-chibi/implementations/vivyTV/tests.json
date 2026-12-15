@@ -1,0 +1,43 @@
+{
+  "title": "vivyTV",
+  "url": "https://vivyv.com",
+  "testCases": [
+    {
+      "url": "https://vivyv.com/anime/661692/ep1",
+      "expected": {
+        "sync": true,
+        "title": "愚者之夜",
+        "identifier": "661692",
+        "overviewUrl": "https://vivyv.com/anime/661692",
+        "episode": 1,
+        "nextEpUrl": "https://vivyv.com/anime/661692/ep2",
+        "uiSelector": false
+      }
+    },
+    {
+      "url": "https://vivyv.com/anime/661692",
+      "expected": {
+        "sync": false,
+        "title": "愚者之夜",
+        "identifier": "661692",
+        "image": "https://vivyv.com/seo-img?url=https%3A%2F%2Flain.bgm.tv%2Fpic%2Fcover%2Fl%2F98%2F2b%2F661692_pb2g9.jpg",
+        "uiSelector": true,
+        "epList": {
+          "1": "https://vivyv.com/anime/661692/ep1",
+          "12": "https://vivyv.com/anime/661692/ep12"
+        }
+      }
+    },
+    {
+      "url": "https://vivyv.com/anime/661692/ep12",
+      "expected": {
+        "sync": true,
+        "title": "愚者之夜",
+        "identifier": "661692",
+        "overviewUrl": "https://vivyv.com/anime/661692",
+        "episode": 12,
+        "uiSelector": false
+      }
+    }
+  ]
+}
