@@ -27,6 +27,7 @@ const malsyncUrls = { anilist: pageUrls.malsync };
 const malsyncAnilistUrls = { anilist: pageUrls.malsyncAnilist };
 const malsyncMangabakaUrls = { mangabaka: pageUrls.malsyncMangabaka };
 const malsyncAnimeoshiUrls = { animeoshi: pageUrls.malsyncAnimeoshi };
+const malsyncNeodbUrls = { neodb: pageUrls.malsyncNeodb };
 const malsyncShikiUrls = { shiki: pageUrls.malsyncShiki };
 const malsyncPwaUrls = { anilist: pageUrls.malsyncPwa };
 
@@ -67,6 +68,12 @@ var content_scripts = [
     matches: generateMatchExcludes(malsyncAnimeoshiUrls).match,
     exclude_globs: generateMatchExcludes(malsyncAnimeoshiUrls).exclude,
     js: ['vendor/jquery.min.js', 'i18n.js', 'content/oauth-animeoshi-script.js'],
+    run_at: 'document_start',
+  },
+  {
+    matches: generateMatchExcludes(malsyncNeodbUrls).match,
+    exclude_globs: generateMatchExcludes(malsyncNeodbUrls).exclude,
+    js: ['vendor/jquery.min.js', 'i18n.js', 'content/oauth-neodb-script.js'],
     run_at: 'document_start',
   },
   {

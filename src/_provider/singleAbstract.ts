@@ -55,6 +55,7 @@ export abstract class SingleAbstract {
     simkl: NaN,
     baka: NaN,
     oshi: '',
+    neodb: '',
   };
 
   protected options: {
@@ -909,6 +910,7 @@ export abstract class SingleAbstract {
     if (this.ids.simkl && allowed.includes('SIMKL')) return `simkl:${this.ids.simkl}`;
     if (this.ids.baka && allowed.includes('MANGABAKA')) return `mangabaka:${this.ids.baka}`;
     if (this.ids.oshi && allowed.includes('ANIMEOSHI')) return `animeoshi:${this.ids.oshi}`;
+    if (this.ids.neodb && allowed.includes('NEODB')) return `neodb:${this.ids.neodb}`;
     return this.ids.mal;
   }
 

@@ -5,6 +5,7 @@ import { Single as SimklSingle } from '../_provider/Simkl/single';
 import { Single as ShikiSingle } from '../_provider/Shikimori/single';
 import { Single as BakaSingle } from '../_provider/MangaBaka/single';
 import { Single as OshiSingle } from '../_provider/AnimeOshi/single';
+import { Single as NeoDBSingle } from '../_provider/NeoDB/single';
 
 import { UserList as MalList } from '../_provider/MyAnimeList_hybrid/list';
 import { UserList as AnilistList } from '../_provider/AniList/list';
@@ -13,6 +14,7 @@ import { UserList as SimklList } from '../_provider/Simkl/list';
 import { UserList as ShikiList } from '../_provider/Shikimori/list';
 import { UserList as BakaList } from '../_provider/MangaBaka/list';
 import { UserList as OshiList } from '../_provider/AnimeOshi/list';
+import { UserList as NeoDBList } from '../_provider/NeoDB/list';
 import { getSyncMode } from '../_provider/helper';
 import { listElement } from '../_provider/listAbstract';
 import { status } from '../_provider/definitions';
@@ -46,6 +48,7 @@ export function getType(url) {
     return 'SHIKI';
   if (utils.isDomainMatching(url, 'mangabaka.org')) return 'MANGABAKA';
   if (utils.isDomainMatching(url, 'animeoshi.com')) return 'ANIMEOSHI';
+  if (utils.isDomainMatching(url, 'neodb.social')) return 'NEODB';
   throw 'Type not found';
 }
 
@@ -244,6 +247,8 @@ export function syncItem(slave, pageType) {
       singleClass = new BakaSingle(slave.url);
     } else if (pageType === 'ANIMEOSHI') {
       singleClass = new OshiSingle(slave.url);
+    } else if (pageType === 'NEODB') {
+      singleClass = new NeoDBSingle(slave.url);
     } else {
       throw 'No sync type';
     }
@@ -364,6 +369,11 @@ export function getListProvider(providerSettingList) {
       providerSettings: providerSettingList.animeoshi,
       listProvider: OshiList,
     },
+    {
+      providerType: 'NEODB',
+      providerSettings: providerSettingList.neodb,
+      listProvider: NeoDBList,
+    },
   ];
 }
 
@@ -464,6 +474,11 @@ export const background = {
           master: false,
         },
         animeoshi: {
+          text: 'Init',
+          list: null,
+          master: false,
+        },
+        neodb: {
           text: 'Init',
           list: null,
           master: false,

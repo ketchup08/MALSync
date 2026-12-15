@@ -384,6 +384,11 @@ const syncRequest = createRequest(parameters, async params => {
       list: null,
       master: false,
     },
+    neodb: {
+      text: 'Init',
+      list: null,
+      master: false,
+    },
   });
 
   providerList.value = sync.getListProvider({
@@ -394,6 +399,7 @@ const syncRequest = createRequest(parameters, async params => {
     simkl: listProvider.simkl,
     shiki: listProvider.shiki,
     animeoshi: listProvider.animeoshi,
+    neodb: listProvider.neodb,
   });
 
   const listOptions = await sync.retriveLists(providerList.value, params.value.type, sync.getList);

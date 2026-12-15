@@ -57,6 +57,11 @@ let entry = {
     '..',
     'src/index-webextension/animeoshiOauth.ts',
   ),
+  'oauth-neodb-script': path.join(
+    __dirname,
+    '..',
+    'src/index-webextension/neodbOauth.ts',
+  ),
   'oauth-anilist-script': path.join(
     __dirname,
     '..',

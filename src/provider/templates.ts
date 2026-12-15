@@ -42,6 +42,11 @@ export function providerTemplates(type: 'anime' | 'manga', malUrl?: string) {
       shortName: 'AnimeOshi',
     };
   }
+  if (syncMode === 'NEODB') {
+    return {
+      shortName: 'NeoDB',
+    };
+  }
   return {
     shortName: 'Page',
   };

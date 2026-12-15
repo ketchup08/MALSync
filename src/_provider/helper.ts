@@ -1,5 +1,5 @@
 export type SyncTypes =
-  'MAL' | 'ANILIST' | 'KITSU' | 'SIMKL' | 'SHIKI' | 'MALAPI' | 'MANGABAKA' | 'ANIMEOSHI';
+  'MAL' | 'ANILIST' | 'KITSU' | 'SIMKL' | 'SHIKI' | 'MALAPI' | 'MANGABAKA' | 'ANIMEOSHI' | 'NEODB';
 
 export function getSyncMode(type = '' as 'anime' | 'manga' | '') {
   const primaryMode = api.settings.get('syncMode') as SyncTypes;
@@ -40,6 +40,7 @@ export const providers: { [key in SyncTypes]: ProviderOption } = {
   SIMKL: { title: 'Simkl', value: 'SIMKL', anime: true, manga: false, short: true },
   SHIKI: { title: 'Shikimori', value: 'SHIKI', anime: true, manga: true, short: true },
   ANIMEOSHI: { title: 'AnimeOshi', value: 'ANIMEOSHI', anime: true, manga: false, short: true },
+  NEODB: { title: 'NeoDB', value: 'NEODB', anime: true, manga: false, short: true },
   MALAPI: {
     title: 'MyAnimeList (API) [WORSE]',
     value: 'MALAPI',

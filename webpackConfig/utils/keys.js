@@ -11,6 +11,13 @@ module.exports = {
     let animeoshiId = 'malsync';
     let animeoshiApiKey = '856a7ee8b016eb9b6cb8a5991f9e3b26b4f779a47d8ab4ce61855084b7a9c9f8';
 
+    let neodbId = 'tk-i1R9yJ6lPWSUpHa2-Y9BTw';
+    let neodbSecret = 'i5W7wnRo87GvvxX6YSGxS_zNYfCNq-2RRzBPE4a6lXu5VwbLqYQMYg';
+
+    // NeoDB credentials are in-repo defaults: the app is registered with
+    // redirect_uri https://malsync.moe/neodb/oauth, upstream wires up the
+    // travis env vars when they adopt the provider.
+
     if (mode === 'travis') {
       const required = [
         'SIMKL_API_ID',
@@ -45,6 +52,10 @@ module.exports = {
       animeoshi: {
         id: animeoshiId,
         apiKey: animeoshiApiKey,
+      },
+      neodb: {
+        id: neodbId,
+        secret: neodbSecret,
       },
     }
   }

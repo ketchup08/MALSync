@@ -121,6 +121,8 @@ export const settingsObj = {
     animeoshiToken: '',
     animeoshiRefresh: '',
 
+    neodbToken: '',
+
     shikiToken: '',
     shikiOptions: {
       locale: 'ru',
