@@ -43,6 +43,9 @@ module.exports = {
   malsyncAnimeoshi: {
     match: ['*://malsync.moe/animeoshi/oauth*'],
   },
+  malsyncNeodb: {
+    match: ['*://malsync.moe/neodb/oauth*'],
+  },
   malsyncShiki: {
     match: ['*://malsync.moe/shikimori/oauth*'],
   },

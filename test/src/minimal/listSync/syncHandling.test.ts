@@ -58,6 +58,9 @@ describe('Sync Handling', function() {
     it('AnimeOshi', function() {
       expect(sync.getType('https://www.animeoshi.com/anime/no-game-no-life')).to.equal('ANIMEOSHI');
     });
+    it('NeoDB', function() {
+      expect(sync.getType('https://neodb.social/tv/season/2Ld8MQpaXzZaZh3aw6AYvK')).to.equal('NEODB');
+    });
     it('Simkl', function() {
       expect(sync.getType('https://simkl.com/anime/46128/no-game-no-life')).to.equal('SIMKL');
     });
@@ -283,15 +286,16 @@ describe('Sync Handling', function() {
       simkl: 'simkl',
       shiki: 'shiki',
       animeoshi: 'animeoshi',
+      neodb: 'neodb',
     });
     it('providerType', function() {
       for (const i in providerList) {
-        expect(providerList[i].providerType).to.be.oneOf(['MAL', 'ANILIST', 'KITSU', 'MANGABAKA', 'SIMKL', 'SHIKI', 'ANIMEOSHI']);
+        expect(providerList[i].providerType).to.be.oneOf(['MAL', 'ANILIST', 'KITSU', 'MANGABAKA', 'SIMKL', 'SHIKI', 'ANIMEOSHI', 'NEODB']);
       }
     });
     it('providerSettings', function() {
       for (const i in providerList) {
-        expect(providerList[i].providerSettings).to.be.oneOf(['mal', 'anilist', 'kitsu', 'mangabaka', 'simkl', 'shiki', 'animeoshi']);
+        expect(providerList[i].providerSettings).to.be.oneOf(['mal', 'anilist', 'kitsu', 'mangabaka', 'simkl', 'shiki', 'animeoshi', 'neodb']);
       }
     });
   });
@@ -333,6 +337,11 @@ describe('Sync Handling', function() {
           text: 'Init',
           list: null,
           master: false,
+        },
+        neodb: {
+          text: 'Init',
+          list: null,
+          master: false,
         }
       });
 
@@ -365,7 +374,7 @@ describe('Sync Handling', function() {
       expect(res.master).equal('MAL');
       expect(res.slaves).to.not.include('MAL');
       expect(res.slaves).to.have.length(res.typeArray.length - 1);
-      expect(res.typeArray).to.deep.equal(['MAL', 'ANILIST', 'KITSU', 'MANGABAKA', 'SIMKL', 'SHIKI', 'ANIMEOSHI']);
+      expect(res.typeArray).to.deep.equal(['MAL', 'ANILIST', 'KITSU', 'MANGABAKA', 'SIMKL', 'SHIKI', 'ANIMEOSHI', 'NEODB']);
     });
 
     it('ANILIST Master', async function() {
@@ -497,7 +506,7 @@ describe('Sync Handling', function() {
       const providerList = getProviderListList();
       const res = await sync.retriveLists(providerList, 'anime', getListStub);
 
-      expect(res.typeArray).to.deep.equal(['MAL', 'ANILIST', 'MANGABAKA', 'SIMKL', 'SHIKI', 'ANIMEOSHI']);
+      expect(res.typeArray).to.deep.equal(['MAL', 'ANILIST', 'MANGABAKA', 'SIMKL', 'SHIKI', 'ANIMEOSHI', 'NEODB']);
     });
   });
 });

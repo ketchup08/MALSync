@@ -7,6 +7,7 @@ import { search as mangaBakaSearch } from './MangaBaka/search';
 import { search as simklSearch } from './Simkl/search';
 import { search as shikiSearch } from './Shikimori/search';
 import { search as oshiSearch } from './AnimeOshi/search';
+import { search as neodbSearch } from './NeoDB/search';
 
 export function search(
   keyword,
@@ -36,6 +37,9 @@ export function search(
   }
   if (syncMode === 'ANIMEOSHI') {
     return oshiSearch(keyword, type, options, sync);
+  }
+  if (syncMode === 'NEODB') {
+    return neodbSearch(keyword, type, options, sync);
   }
   if (syncMode === 'MALAPI') {
     return malApiSearch(keyword, type, options, sync);

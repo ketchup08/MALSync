@@ -53,6 +53,11 @@ export const providerUrls = {
     urlTemplate: 'https://www.animeoshi.com/anime/<identifier>',
     identifier: 'oshi',
   },
+  NEODB: {
+    regex: /^https:\/\/neodb\.social\/tv\/season\/([A-Za-z0-9]+)(\?|\/|$)/,
+    urlTemplate: 'https://neodb.social/tv/season/<identifier>',
+    identifier: 'neodb',
+  },
 } as const satisfies Record<
   UrlSyncMode,
   { regex: RegExp; urlTemplate: string; identifier: string }
@@ -160,6 +165,17 @@ export function urlToSlug(url: string): slugObject {
     return obj;
   }
 
+  const neodbMatch = url.match(providerUrls.NEODB.regex);
+  if (neodbMatch) {
+    obj.path = {
+      type: 'anime',
+      slug: `neodb:${neodbMatch[1]}`,
+      provider: 'NEODB',
+      id: neodbMatch[1],
+    };
+    return obj;
+  }
+
   const localMatch = url.match(localRegex);
   if (localMatch) {
     obj.path = {
@@ -196,6 +212,9 @@ export function pathToUrl(path: Path): string {
   }
   if (path.slug.startsWith('oshi:')) {
     return buildProviderUrl('ANIMEOSHI', path.type, path.slug.substring(5));
+  }
+  if (path.slug.startsWith('neodb:')) {
+    return buildProviderUrl('NEODB', path.type, path.slug.substring(6));
   }
   if (path.slug.startsWith('l:')) {
     const match = path.slug.match(/^l:([^:]+)::([^:]+)$/);

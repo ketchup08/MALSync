@@ -12,6 +12,7 @@ import { Single as MangaBakaSingle } from './MangaBaka/single';
 import { Single as SimklSingle } from './Simkl/single';
 import { Single as ShikiSingle } from './Shikimori/single';
 import { Single as OshiSingle } from './AnimeOshi/single';
+import { Single as NeoDBSingle } from './NeoDB/single';
 import { Single as LocalSingle } from './Local/single';
 
 export const singleClasses: { [key in SyncTypes]: new (url: string) => SingleAbstract } = {
@@ -23,6 +24,7 @@ export const singleClasses: { [key in SyncTypes]: new (url: string) => SingleAbs
   SIMKL: SimklSingle,
   SHIKI: ShikiSingle,
   ANIMEOSHI: OshiSingle,
+  NEODB: NeoDBSingle,
 };
 
 export function getSingle(url: string) {

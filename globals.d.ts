@@ -30,6 +30,10 @@ declare global {
       id: string;
       apiKey: string;
     };
+    neodb: {
+      id: string;
+      secret: string;
+    };
   };
 
   interface Window {

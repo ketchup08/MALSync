@@ -8,6 +8,7 @@ import { UserList as MangaBakaList } from './MangaBaka/list';
 import { UserList as SimklList } from './Simkl/list';
 import { UserList as ShikiList } from './Shikimori/list';
 import { UserList as OshiList } from './AnimeOshi/list';
+import { UserList as NeoDBList } from './NeoDB/list';
 import { UserList as LocalList } from './Local/list';
 
 export async function getList(...args) {
@@ -62,6 +63,9 @@ function getListObj(args, syncMode = '') {
   }
   if (syncMode === 'ANIMEOSHI') {
     return new OshiList(status, listType, sorting);
+  }
+  if (syncMode === 'NEODB') {
+    return new NeoDBList(status, listType, sorting);
   }
   throw 'Unknown sync mode';
 }

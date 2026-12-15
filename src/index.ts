@@ -17,6 +17,7 @@ import { Chibi } from './pages-chibi/ChibiProxy';
 import { NotFoundError } from './_provider/Errors';
 import { mangabakaOauth } from './mangabaka/oauth';
 import { animeoshiOauth } from './animeoshi/oauth';
+import { neodbOauth } from './neodb/oauth';
 import { MangaBakaClass } from './mangabaka/MangaBakaClass';
 
 let page;
@@ -61,6 +62,11 @@ async function main() {
     window.location.pathname.startsWith('/animeoshi/oauth')
   ) {
     animeoshiOauth();
+  } else if (
+    window.location.hostname === 'malsync.moe' &&
+    window.location.pathname.startsWith('/neodb/oauth')
+  ) {
+    neodbOauth();
   } else if (
     window.location.hostname === 'malsync.moe' &&
     window.location.pathname.startsWith('/shikimori/oauth')
