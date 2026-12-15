@@ -61,6 +61,7 @@
                   :class="{
                     preLine: !(review.body.text.includes('<br') || review.body.text.includes('<p')),
                   }"
+                  @click="revealSpoilers"
                 />
               </Description>
             </div>
@@ -131,6 +132,16 @@ const cleanDescription = desc => {
   if (!desc) return '';
   return desc.replace(/(< *\/? *br *\/? *>(\r|\n| )*){2,}/gim, '<br /><br />');
 };
+
+const spoilerSelector = '.markdown_spoiler, .markdown-spoiler, [rel="spoiler"]';
+
+const revealSpoilers = (e: MouseEvent) => {
+  let spoiler = (e.target as HTMLElement).closest<HTMLElement>(spoilerSelector);
+  while (spoiler) {
+    spoiler.classList.add('visible');
+    spoiler = spoiler.parentElement?.closest<HTMLElement>(spoilerSelector) ?? null;
+  }
+};
 </script>
 
 <style lang="less" scoped>
@@ -152,6 +163,41 @@ const cleanDescription = desc => {
   white-space: initial;
   &.preLine {
     white-space: pre-line;
+  }
+
+  :deep(.markdown_spoiler),
+  :deep(.markdown-spoiler),
+  :deep([rel='spoiler']) {
+    background: rgb(128 128 128 / 35%);
+    border-radius: 2px;
+    color: transparent;
+    cursor: pointer;
+    user-select: none;
+
+    &::before {
+      content: attr(data-label);
+      color: var(--cl-light-text);
+    }
+
+    img {
+      filter: blur(10px);
+      max-width: 100%;
+      height: auto;
+    }
+
+    &.visible {
+      background: transparent;
+      color: inherit;
+      user-select: auto;
+
+      &::before {
+        content: none;
+      }
+
+      img {
+        filter: none;
+      }
+    }
   }
 }
 
