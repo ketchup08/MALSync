@@ -1,0 +1,42 @@
+{
+  "title": "Aniverse",
+  "url": "https://aniverse.fr",
+  "testCases": [
+    {
+      "url": "https://aniverse.fr/watch/black-clover-saison-2?ep=13",
+      "expected": {
+        "sync": true,
+        "title": "Black Clover Saison 2",
+        "identifier": "black-clover-saison-2",
+        "overviewUrl": "https://aniverse.fr/anime/black-clover-saison-2",
+        "episode": 13,
+        "uiSelector": false
+      }
+    },
+    {
+      "url": "https://aniverse.fr/watch/black-clover-saison-2?ep=1",
+      "expected": {
+        "sync": true,
+        "title": "Black Clover Saison 2",
+        "identifier": "black-clover-saison-2",
+        "overviewUrl": "https://aniverse.fr/anime/black-clover-saison-2",
+        "episode": 1,
+        "uiSelector": false
+      }
+    },
+    {
+      "url": "https://aniverse.fr/anime/black-clover-saison-2",
+      "expected": {
+        "sync": false,
+        "title": "Black Clover Saison 2",
+        "identifier": "black-clover-saison-2",
+        "image": "https://cdn.onefy.me/t/w_500,c_limit/artwork/anime/69dd791b-3397-42e6-9336-b305fba77436/poster-7dca0935.jpg",
+        "uiSelector": true,
+        "epList": {
+          "1": "https://aniverse.fr/watch/black-clover-saison-2?ep=1",
+          "13": "https://aniverse.fr/watch/black-clover-saison-2?ep=13"
+        }
+      }
+    }
+  ]
+}
