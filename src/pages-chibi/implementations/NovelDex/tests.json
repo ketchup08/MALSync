@@ -1,0 +1,48 @@
+{
+  "title": "NovelDex",
+  "url": "https://noveldex.io",
+  "testCases": [
+    {
+      "url": "https://noveldex.io/series/comic/athletic-department-ace/chapter/5",
+      "expected": {
+        "sync": true,
+        "title": "Athletic Department Ace",
+        "identifier": "athletic-department-ace",
+        "overviewUrl": "https://noveldex.io/series/comic/athletic-department-ace",
+        "episode": 5,
+        "uiSelector": false
+      }
+    },
+    {
+      "url": "https://noveldex.io/series/comic/athletic-department-ace",
+      "expected": {
+        "sync": false,
+        "title": "Athletic Department Ace",
+        "identifier": "athletic-department-ace",
+        "image": "https://media.noveldex.io/api/48022263eec7dfc7b39fd6b7ca9c911d.png",
+        "uiSelector": true,
+        "epList": {
+          "1": "https://noveldex.io/series/comic/athletic-department-ace/chapter/1",
+          "2": "https://noveldex.io/series/comic/athletic-department-ace/chapter/2",
+          "3": "https://noveldex.io/series/comic/athletic-department-ace/chapter/3",
+          "4": "https://noveldex.io/series/comic/athletic-department-ace/chapter/4",
+          "5": "https://noveldex.io/series/comic/athletic-department-ace/chapter/5",
+          "6": "https://noveldex.io/series/comic/athletic-department-ace/chapter/6",
+          "7": "https://noveldex.io/series/comic/athletic-department-ace/chapter/7",
+          "8": "https://noveldex.io/series/comic/athletic-department-ace/chapter/8"
+        }
+      }
+    },
+    {
+      "url": "https://noveldex.io/series/comic/athletic-department-ace/chapter/1",
+      "expected": {
+        "sync": true,
+        "title": "Athletic Department Ace",
+        "identifier": "athletic-department-ace",
+        "overviewUrl": "https://noveldex.io/series/comic/athletic-department-ace",
+        "episode": 1,
+        "uiSelector": false
+      }
+    }
+  ]
+}

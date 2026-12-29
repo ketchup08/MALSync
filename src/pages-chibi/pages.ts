@@ -81,6 +81,7 @@ import { LagoonScans } from './implementations/LagoonScans/main';
 import { SetsuScans } from './implementations/SetsuScans/main';
 import { Mgeko } from './implementations/Mgeko/main';
 import { MangaClash } from './implementations/MangaClash/main';
+import { NovelDex } from './implementations/NovelDex/main';
 import { LuaScans } from './implementations/LuaScans/main';
 import { KaynScan } from './implementations/KaynScan/main';
 import { ComicWalker } from './implementations/ComicWalker/main';
@@ -214,6 +215,7 @@ export const pages: { [key: string]: PageInterface } = {
   SetsuScans,
   Mgeko,
   MangaClash,
+  NovelDex,
   TopManhua,
   LuaScans,
   KaynScan,
