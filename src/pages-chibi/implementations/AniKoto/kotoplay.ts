@@ -1,8 +1,99 @@
+import type { ChibiGenerator, ChibiJson } from '../../../chibiScript/ChibiGenerator';
 import { PageInterface } from '../../pageInterface';
+
+/**
+ * kotoplay.to still serves the old frontend (h1.at-wtitle, img.d-poster, .ph-count, .at-whead),
+ * while aniyan.to uses the new one (#series-title, #series-poster, #episode-count,
+ * #series-copy .series-head). Both share the same URL structure, so pick the DOM
+ * implementation by which frontend is present instead of by domain.
+ */
+function isOldFrontend($c: ChibiGenerator<unknown>) {
+  return $c.querySelector('h1.at-wtitle').boolean().run();
+}
+
+function route<T>(
+  $c: ChibiGenerator<unknown>,
+  oldFrontend: ($c: ChibiGenerator<unknown>) => ChibiJson<T>,
+  newFrontend: ($c: ChibiGenerator<unknown>) => ChibiJson<T>,
+) {
+  return $c.if(isOldFrontend($c), oldFrontend($c), newFrontend($c)).run();
+}
+
+const oldTitle = ($c: ChibiGenerator<unknown>) =>
+  $c.querySelector('h1.at-wtitle').getBaseText().trim().run();
+const newTitle = ($c: ChibiGenerator<unknown>) =>
+  $c.querySelector('#series-title').text().trim().run();
+
+const oldImage = ($c: ChibiGenerator<unknown>) =>
+  $c.querySelector('img.d-poster').getAttribute('src').ifNotReturn().run();
+const newImage = ($c: ChibiGenerator<unknown>) =>
+  $c.querySelector('img#series-poster').getAttribute('src').ifNotReturn().run();
+
+const oldEpisodeCount = ($c: ChibiGenerator<unknown>) =>
+  $c.querySelector('#at-eppanel .ph-count').text().replaceRegex('[^0-9]', '').number().run();
+const newEpisodeCount = ($c: ChibiGenerator<unknown>) =>
+  $c.querySelector('#episode-count').text().replaceRegex('[^0-9]', '').number().run();
+
+const oldMalUrl = ($c: ChibiGenerator<unknown>) =>
+  $c
+    .querySelector('a.at-chip[href*="myanimelist.net/anime/"]')
+    .ifNotReturn()
+    .getAttribute('href')
+    .ifNotReturn()
+    .run();
+const newMalUrl = ($c: ChibiGenerator<unknown>) =>
+  $c
+    .querySelector('#watch-series a[href*="myanimelist.net/anime/"]')
+    .ifNotReturn()
+    .getAttribute('href')
+    .ifNotReturn()
+    .run();
+
+const oldUiInjection = ($c: ChibiGenerator<unknown>) =>
+  $c.querySelector('.at-whead').uiAfter().run();
+const newUiInjection = ($c: ChibiGenerator<unknown>) =>
+  $c.querySelector('#series-copy .series-head').uiAfter().run();
+
+const oldSyncIsReady = ($c: ChibiGenerator<unknown>) =>
+  $c
+    .waitUntilTrue(
+      $c
+        .and(
+          $c.querySelector('h1.at-wtitle').boolean().run(),
+          $c
+            .querySelector('.at-whead')
+            .getAttribute('data-slug')
+            .equals($c.url().urlPart(4).run())
+            .run(),
+        )
+        .run(),
+    )
+    .trigger()
+    .run();
+
+const newSyncIsReady = ($c: ChibiGenerator<unknown>) =>
+  $c
+    .waitUntilTrue(
+      $c
+        .and(
+          $c.querySelector('#series-title').text().trim().boolean().run(),
+          $c
+            .querySelector('#series-page-link')
+            .getAttribute('href')
+            .ifNotReturn()
+            .urlAbsolute()
+            .urlPart(4)
+            .equals($c.url().urlPart(4).run())
+            .run(),
+        )
+        .run(),
+    )
+    .trigger()
+    .run();
 
 export const kotoplay: PageInterface = {
   name: 'AniKoto',
-  domain: 'https://aniyan.to',
+  domain: 'https://kotoplay.to',
   languages: ['English'],
   type: 'anime',
   urls: {
@@ -16,7 +107,7 @@ export const kotoplay: PageInterface = {
         .run();
     },
     getTitle($c) {
-      return $c.querySelector('#series-title').text().trim().run();
+      return route($c, oldTitle, newTitle);
     },
     getIdentifier($c) {
       return $c.url().urlPart(4).run();
@@ -28,10 +119,10 @@ export const kotoplay: PageInterface = {
       return $c.url().urlPart(5).number().run();
     },
     getImage($c) {
-      return $c.querySelector('img#series-poster').getAttribute('src').ifNotReturn().run();
+      return route($c, oldImage, newImage);
     },
     uiInjection($c) {
-      return $c.querySelector('#series-copy .series-head').uiAfter().run();
+      return route($c, oldUiInjection, newUiInjection);
     },
     nextEpUrl($c) {
       return $c
@@ -40,9 +131,7 @@ export const kotoplay: PageInterface = {
             .url()
             .urlPart(5)
             .number()
-            .lessThan(
-              $c.querySelector('#episode-count').text().replaceRegex('[^0-9]', '').number().run(),
-            )
+            .lessThan(route($c, oldEpisodeCount, newEpisodeCount))
             .run(),
           $c
             .url()
@@ -57,12 +146,7 @@ export const kotoplay: PageInterface = {
         .run();
     },
     getMalUrl($c) {
-      return $c
-        .querySelector('#watch-series a[href*="myanimelist.net/anime/"]')
-        .ifNotReturn()
-        .getAttribute('href')
-        .ifNotReturn()
-        .run();
+      return route($c, oldMalUrl, newMalUrl);
     },
   },
   list: {
@@ -84,24 +168,7 @@ export const kotoplay: PageInterface = {
       return $c.domReady().detectURLChanges($c.trigger().run()).trigger().run();
     },
     syncIsReady($c) {
-      return $c
-        .waitUntilTrue(
-          $c
-            .and(
-              $c.querySelector('#series-title').text().trim().boolean().run(),
-              $c
-                .querySelector('#series-page-link')
-                .getAttribute('href')
-                .ifNotReturn()
-                .urlAbsolute()
-                .urlPart(4)
-                .equals($c.url().urlPart(4).run())
-                .run(),
-            )
-            .run(),
-        )
-        .trigger()
-        .run();
+      return route($c, oldSyncIsReady, newSyncIsReady);
     },
   },
 };
